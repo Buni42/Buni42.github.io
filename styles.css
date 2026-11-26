@@ -6,12 +6,83 @@
 #octocat {
   display: block;
   width:384px;
+  max-width: 100%;
   margin: 50px auto;
 }
 
 p {
   display: block;
   width: 400px;
+  max-width: 100%;
+  text-align: center;
   margin: 50px auto;
   font: 30px Monaco,"Courier New","DejaVu Sans Mono","Bitstream Vera Sans Mono",monospace;
+}
+
+/* Repo cards */
+
+#repos {
+  max-width: 960px;
+  margin: 0 auto 60px;
+  padding: 0 16px;
+  font-family: Monaco,"Courier New","DejaVu Sans Mono","Bitstream Vera Sans Mono",monospace;
+}
+
+#repos h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 2px solid #222;
+  border-radius: 8px;
+  color: #222;
+  text-decoration: none;
+  background: #fff;
+  box-shadow: 4px 4px 0 #222;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.repo-card:hover,
+.repo-card:focus {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #222;
+}
+
+.repo-name {
+  font-size: 18px;
+  word-break: break-word;
+}
+
+.repo-desc {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #444;
+}
+
+.repo-meta {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: #666;
+}
+
+.repo-status {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
 }
